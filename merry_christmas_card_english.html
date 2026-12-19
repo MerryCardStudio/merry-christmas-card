@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b19">
+<title>Merry Christmas | A Little Holiday Magic</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#fff;background:radial-gradient(circle at 50% 18%,#245c4b 0,#102f2a 42%,#061714 100%);overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.flake{position:absolute;top:-14px;color:#fff;opacity:.88;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+.wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 14px}
+.card{width:min(100%,520px);padding:30px 22px 24px;text-align:center;border:1px solid rgba(255,224,151,.7);border-radius:28px;background:linear-gradient(155deg,rgba(7,35,29,.96),rgba(12,53,42,.94));box-shadow:0 0 22px rgba(255,207,104,.25),0 20px 65px #0008;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,224,151,.28);border-radius:21px;pointer-events:none}
+.eyebrow{color:#f6d68a;letter-spacing:4px;font:11px Arial,sans-serif;text-transform:uppercase}
+h1{font-size:clamp(40px,10vw,60px);line-height:1.02;margin:14px 0 8px;color:#ffe5a5;text-shadow:0 0 12px #ffd36b,0 0 30px #e9a832;animation:glow 2.5s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 20px #fff0bd,0 0 42px #f4bd4c}}
+.subtitle{font:14px Arial,sans-serif;letter-spacing:.5px;color:#f9e9c7;margin:0}
+.scene{height:230px;position:relative;margin:10px auto 4px;display:flex;align-items:flex-end;justify-content:center}
+.tree{position:relative;width:190px;height:205px;filter:drop-shadow(0 0 16px #7dff9c55)}
+.tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #167447}
+.t1{--w:48px;--h:68px;top:8px}.t2{--w:69px;--h:82px;top:48px;border-bottom-color:#0f653e}.t3{--w:91px;--h:94px;top:94px;border-bottom-color:#0b5737}
+.trunk{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:28px;height:38px;background:linear-gradient(90deg,#75411f,#bd7940,#70401f);border-radius:3px}
+.star{position:absolute;top:-2px;left:50%;transform:translateX(-50%);font-size:34px;color:#ffe28b;text-shadow:0 0 9px #ffdf6a,0 0 20px #ffb52d;animation:twinkle 1.4s infinite alternate}
+@keyframes twinkle{to{transform:translateX(-50%) scale(1.2);filter:brightness(1.4)}}
+.orn{position:absolute;font-size:17px;filter:drop-shadow(0 0 5px #ffe28a);animation:twinkle 1.8s infinite alternate}
+.o1{top:76px;left:48px}.o2{top:112px;right:43px;animation-delay:.4s}.o3{top:145px;left:28px;animation-delay:.8s}.o4{top:157px;right:27px;animation-delay:.2s}.o5{top:100px;left:88px;animation-delay:.6s}
+.recipient{color:#ffdf91;font-size:24px;margin:7px 0}
+.message{font-size:18px;line-height:1.65;color:#fff4dc;margin:12px auto 18px;max-width:400px}
+.from{color:#e8d4a8;font-size:14px;margin-top:14px}
+.controls{margin:22px auto 0;padding-top:18px;border-top:1px solid #e9cf8755;display:grid;gap:11px;text-align:left}
+label{font:11px Arial,sans-serif;color:#f7d994;letter-spacing:1px;text-transform:uppercase}
+input,textarea{width:100%;margin-top:6px;padding:12px 13px;border-radius:11px;border:1px solid #c9a85c88;background:#09231e;color:#fff;font:15px Arial,sans-serif;outline:none}
+input::placeholder,textarea::placeholder{color:#a8b9ae}
+textarea{min-height:76px;resize:vertical}
+button{border:0;border-radius:12px;padding:14px 18px;background:linear-gradient(100deg,#d5a94e,#ffe6a1);color:#33230b;font-weight:bold;font-size:14px;letter-spacing:.4px;cursor:pointer;box-shadow:0 5px 18px #0004}
+button.secondary{background:transparent;border:1px solid #e7cb82;color:#ffe7ae;box-shadow:none}
+button:active{transform:scale(.99)}
+.status{min-height:34px;text-align:center;color:#f7e7bd;font:12px/1.5 Arial,sans-serif;padding:2px 5px}
+.footer{color:#d6c9a8;font:10px Arial,sans-serif;letter-spacing:1.5px;margin-top:14px;text-transform:uppercase}
+@media(min-width:600px){.card{padding:36px 30px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="wrap">
+<section class="card">
+  <div class="eyebrow">Season of Joy • Peace • Love</div>
+  <h1>Merry<br>Christmas</h1>
+  <p class="subtitle">MAY YOUR HOLIDAYS SPARKLE WITH MAGIC</p>
+  <div class="scene" aria-label="Christmas tree decorated with glowing ornaments">
+    <div class="tree">
+      <div class="star">★</div>
+      <div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div>
+      <span class="orn o1">🔴</span><span class="orn o2">🟡</span><span class="orn o3">🔵</span><span class="orn o4">🔴</span><span class="orn o5">✨</span>
+      <div class="trunk"></div>
+    </div>
+  </div>
+  <div class="recipient" id="recipient">Dear Friend ❤️</div>
+  <p class="message" id="message">May your Christmas be filled with love, laughter, peace and beautiful memories. Wishing you a season as wonderful as you are!</p>
+  <div style="font-size:25px">🎁 ❄️ 🕯️ ❄️ 🎁</div>
+  <div class="from" id="from">With love & warm wishes</div>
+
+  <div class="controls">
+    <div><label for="name">Recipient's Name</label><input id="name" placeholder="Enter recipient's name" maxlength="35"></div>
+    <div><label for="custom">Your Personal Message</label><textarea id="custom" maxlength="220" placeholder="Write a warm Christmas message..."></textarea></div>
+    <div><label for="sender">Your Name</label><input id="sender" placeholder="Enter your name" maxlength="35"></div>
+    <button id="update" type="button">Personalize My Card ✨</button>
+    <button id="share" class="secondary" type="button">Share Christmas Card</button>
+    <div class="status" id="status" aria-live="polite">Personalize your card, then share it with someone special.</div>
+  </div>
+  <div class="footer">Made with love • Merry Christmas</div>
+</section>
+</main>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<55;i++){
+  const f=document.createElement('span');f.className='flake';f.textContent='❄';
+  f.style.left=Math.random()*100+'%';f.style.fontSize=(9+Math.random()*13)+'px';
+  f.style.animationDuration=(7+Math.random()*11)+'s';f.style.animationDelay=(-Math.random()*15)+'s';snow.appendChild(f);
+}
+const $=id=>document.getElementById(id);
+$('update').addEventListener('click',()=>{
+  const n=$('name').value.trim(),m=$('custom').value.trim(),s=$('sender').value.trim();
+  $('recipient').textContent=n?'Dear '+n+' ❤️':'Dear Friend ❤️';
+  $('message').textContent=m||'May your Christmas be filled with love, laughter, peace and beautiful memories. Wishing you a season as wonderful as you are!';
+  $('from').textContent=s?'With love, '+s:'With love & warm wishes';
+  $('status').textContent='Your Christmas card has been personalized!';
+});
+$('share').addEventListener('click',async()=>{
+  const status=$('status');
+  const shareText='Merry Christmas! '+$('recipient').textContent+' '+$('message').textContent+' '+$('from').textContent;
+  const isPublished=location.protocol==='https:'||location.protocol==='http:';
+  if(!isPublished){
+    try{
+      await navigator.clipboard.writeText(shareText);
+      status.textContent='Message copied. This is still a downloaded preview; publish the card online to share a working card link.';
+    }catch(e){
+      status.textContent='This is a downloaded preview, not a public link yet. Publish it online first, then the Share button will share the card link.';
+    }
+    return;
+  }
+  try{
+    if(navigator.share){
+      await navigator.share({title:'Merry Christmas!',text:shareText,url:location.href});
+      status.textContent='Your card is ready to share!';
+    }else if(navigator.clipboard){
+      await navigator.clipboard.writeText(location.href);
+      status.textContent='Card link copied! Paste it into WhatsApp, email or a message.';
+    }else{
+      status.textContent='Copy this page address from your browser and send it to your friends.';
+    }
+  }catch(e){
+    if(e.name!=='AbortError') status.textContent='Sharing was not available. Copy the page address from your browser and send it.';
+  }
+});
+</script>
+</body>
+</html>
